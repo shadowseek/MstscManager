@@ -1,0 +1,15 @@
+{
+    "server":  {
+                   "port":  "18080"
+               },
+    "mysql":  {
+                  "path":  "E:\\UEFun\\MstscManager\\mysql"
+              },
+    "database":  {
+                     "port":  "3306",
+                     "host":  "127.0.0.1",
+                     "user":  "root",
+                     "password":  "123456",
+                     "dbname":  "mstsc_manager"
+                 }
+}

@@ -1,0 +1,57 @@
+# ========================
+# Python (Client)
+# ========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+*.dist-info/
+*.whl
+.venv/
+venv/
+env/
+
+# PyInstaller 构建产物
+Client/build/
+Client/dist/
+Client/_package/
+*.spec.bak
+
+# 日志文件
+*.log
+
+# ========================
+# Go (Server)
+# ========================
+Server/dist/
+
+# ========================
+# MySQL 数据库文件
+# ========================
+mysql/
+
+# ========================
+# 构建与发布产物
+# ========================
+_publish/
+_test_deploy/
+
+# ========================
+# 通用
+# ========================
+*.exe
+# 保留 Tools 目录中的 exe
+!Tools/
+!Tools/**
+*.dll
+*.so
+*.dylib
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

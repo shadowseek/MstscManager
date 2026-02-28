@@ -1,0 +1,15 @@
+{
+  "server_url": "http://120.26.174.252:18080/",
+  "local_connections": [
+    {
+      "name": "test",
+      "ip": "192.168.56.158",
+      "port": 3389,
+      "username": "",
+      "password": "",
+      "screen": "dual",
+      "remark": "",
+      "id": "L1"
+    }
+  ]
+}
