@@ -2,8 +2,12 @@
     "server":  {
                    "port":  "18080"
                },
+    "admin":  {
+                  "username":  "admin",
+                  "password":  "admin123"
+              },
     "mysql":  {
-                  "path":  "E:\\UEFun\\MstscManager\\mysql"
+                  "path":  ""
               },
     "database":  {
                      "port":  "3306",

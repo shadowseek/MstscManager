@@ -17,23 +17,18 @@
         .header {
             background: linear-gradient(135deg, #1a73e8, #0d47a1);
             color: white;
-            padding: 20px 40px;
+            padding: 16px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
 
-        .header h1 {
-            font-size: 24px;
-            font-weight: 600;
-        }
+        .header h1 { font-size: 22px; font-weight: 600; }
+        .header .subtitle { font-size: 12px; opacity: 0.85; margin-top: 2px; }
 
-        .header .subtitle {
-            font-size: 13px;
-            opacity: 0.85;
-            margin-top: 4px;
-        }
+        .header-right { display: flex; align-items: center; gap: 12px; }
+        .header-right .user-info { font-size: 14px; opacity: 0.9; }
 
         .btn {
             padding: 8px 20px;
@@ -48,279 +43,325 @@
             gap: 6px;
         }
 
-        .btn-primary {
-            background: #1a73e8;
-            color: white;
-        }
+        .btn-primary { background: #1a73e8; color: white; }
         .btn-primary:hover { background: #1557b0; }
 
         .btn-add {
-            background: white;
-            color: #1a73e8;
-            font-size: 15px;
-            padding: 10px 24px;
+            background: white; color: #1a73e8;
+            font-size: 14px; padding: 8px 20px;
         }
         .btn-add:hover { background: #e8f0fe; }
 
-        .btn-danger {
-            background: #dc3545;
-            color: white;
-            padding: 6px 14px;
-            font-size: 13px;
-        }
+        .btn-danger { background: #dc3545; color: white; padding: 6px 14px; font-size: 13px; }
         .btn-danger:hover { background: #c82333; }
 
-        .btn-edit {
-            background: #28a745;
-            color: white;
-            padding: 6px 14px;
-            font-size: 13px;
-        }
+        .btn-edit { background: #28a745; color: white; padding: 6px 14px; font-size: 13px; }
         .btn-edit:hover { background: #218838; }
+
+        .btn-logout { background: rgba(255,255,255,0.15); color: white; padding: 6px 16px; font-size: 13px; }
+        .btn-logout:hover { background: rgba(255,255,255,0.3); }
+
+        /* ---- 登录页 ---- */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-overlay.hidden { display: none; }
+
+        .login-box {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .login-box h2 { font-size: 24px; margin-bottom: 8px; }
+        .login-box .login-sub { font-size: 14px; color: #888; margin-bottom: 24px; }
+
+        .login-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .login-box input:focus { border-color: #1a73e8; }
+
+        .login-box .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .login-box .login-btn:hover { background: #1557b0; }
+
+        .login-error {
+            color: #dc3545;
+            font-size: 13px;
+            margin-top: 12px;
+            min-height: 20px;
+        }
+
+        /* ---- 主内容 ---- */
+        .main-content.hidden { display: none; }
+
+        /* ---- Tabs ---- */
+        .tabs {
+            display: flex;
+            background: white;
+            padding: 0 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .tab-btn {
+            padding: 14px 24px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        .tab-btn:hover { color: #1a73e8; }
+        .tab-btn.active { color: #1a73e8; border-bottom-color: #1a73e8; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
 
         .container {
             max-width: 1200px;
-            margin: 30px auto;
+            margin: 24px auto;
             padding: 0 20px;
         }
 
-        .stats {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 24px;
-        }
+        .stats { display: flex; gap: 20px; margin-bottom: 24px; }
 
         .stat-card {
-            background: white;
-            border-radius: 10px;
-            padding: 20px 28px;
-            flex: 1;
+            background: white; border-radius: 10px;
+            padding: 20px 28px; flex: 1;
             box-shadow: 0 1px 4px rgba(0,0,0,0.08);
         }
-
         .stat-card .label { font-size: 13px; color: #888; }
         .stat-card .value { font-size: 32px; font-weight: 700; color: #1a73e8; margin-top: 4px; }
 
         .table-card {
-            background: white;
-            border-radius: 10px;
+            background: white; border-radius: 10px;
             box-shadow: 0 1px 4px rgba(0,0,0,0.08);
             overflow: hidden;
         }
 
         .table-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 18px 24px;
-            border-bottom: 1px solid #eee;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 24px; border-bottom: 1px solid #eee;
         }
-
-        .table-header h2 {
-            font-size: 18px;
-            font-weight: 600;
-        }
+        .table-header h2 { font-size: 18px; font-weight: 600; }
 
         .search-box {
-            padding: 8px 16px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-size: 14px;
-            width: 240px;
-            outline: none;
-            transition: border-color 0.2s;
+            padding: 8px 16px; border: 1px solid #ddd; border-radius: 6px;
+            font-size: 14px; width: 240px; outline: none;
         }
         .search-box:focus { border-color: #1a73e8; }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
+        table { width: 100%; border-collapse: collapse; }
         thead th {
-            background: #fafafa;
-            padding: 12px 16px;
-            text-align: left;
-            font-weight: 600;
-            font-size: 13px;
-            color: #666;
-            border-bottom: 1px solid #eee;
+            background: #fafafa; padding: 12px 16px;
+            text-align: left; font-weight: 600; font-size: 13px;
+            color: #666; border-bottom: 1px solid #eee;
         }
-
-        tbody td {
-            padding: 14px 16px;
-            border-bottom: 1px solid #f5f5f5;
-            font-size: 14px;
-        }
-
+        tbody td { padding: 14px 16px; border-bottom: 1px solid #f5f5f5; font-size: 14px; }
         tbody tr:hover { background: #f8f9ff; }
 
-        .screen-badge {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 500;
-        }
+        .screen-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }
         .screen-single { background: #e8f5e9; color: #2e7d32; }
         .screen-dual { background: #e3f2fd; color: #1565c0; }
         .screen-fullscreen { background: #fff3e0; color: #e65100; }
 
+        .role-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+        .role-superadmin { background: #f3e5f5; color: #6a1b9a; }
+        .role-admin { background: #fce4ec; color: #c62828; }
+        .role-user { background: #e8f5e9; color: #2e7d32; }
+
+        .group-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; background: #e3f2fd; color: #1565c0; }
+        .group-none { background: #f5f5f5; color: #999; }
+
         .actions { display: flex; gap: 8px; }
 
-        .password-cell {
-            font-family: monospace;
-            letter-spacing: 2px;
-        }
-
-        .password-toggle {
-            cursor: pointer;
-            color: #1a73e8;
-            font-size: 12px;
-            margin-left: 8px;
-        }
+        .password-cell { font-family: monospace; letter-spacing: 2px; }
+        .password-toggle { cursor: pointer; color: #1a73e8; font-size: 12px; margin-left: 8px; }
 
         /* Modal */
         .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.5); z-index: 1000;
+            justify-content: center; align-items: center;
         }
         .modal-overlay.active { display: flex; }
 
         .modal {
-            background: white;
-            border-radius: 12px;
-            width: 520px;
-            max-height: 90vh;
-            overflow-y: auto;
+            background: white; border-radius: 12px;
+            width: 520px; max-height: 90vh; overflow-y: auto;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
         }
 
         .modal-header {
-            padding: 20px 24px;
-            border-bottom: 1px solid #eee;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            padding: 20px 24px; border-bottom: 1px solid #eee;
+            display: flex; justify-content: space-between; align-items: center;
         }
-
         .modal-header h3 { font-size: 18px; }
 
         .modal-close {
-            background: none;
-            border: none;
-            font-size: 24px;
-            cursor: pointer;
-            color: #999;
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: none; border: none; font-size: 24px;
+            cursor: pointer; color: #999; width: 32px; height: 32px;
+            display: flex; align-items: center; justify-content: center;
             border-radius: 50%;
         }
         .modal-close:hover { background: #f0f0f0; }
 
         .modal-body { padding: 24px; }
 
-        .form-group {
-            margin-bottom: 18px;
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px 14px; border: 1px solid #ddd;
+            border-radius: 6px; font-size: 14px; outline: none;
         }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #1a73e8; }
 
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: #555;
-            margin-bottom: 6px;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: #1a73e8;
-        }
-
-        .form-row {
-            display: flex;
-            gap: 16px;
-        }
+        .form-row { display: flex; gap: 16px; }
         .form-row .form-group { flex: 1; }
 
         .modal-footer {
-            padding: 16px 24px;
-            border-top: 1px solid #eee;
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
+            padding: 16px 24px; border-top: 1px solid #eee;
+            display: flex; justify-content: flex-end; gap: 12px;
         }
 
-        .btn-cancel {
-            background: #f5f5f5;
-            color: #666;
-            padding: 10px 24px;
-        }
+        .btn-cancel { background: #f5f5f5; color: #666; padding: 10px 24px; }
         .btn-cancel:hover { background: #e0e0e0; }
 
-        .btn-submit {
-            background: #1a73e8;
-            color: white;
-            padding: 10px 24px;
-        }
+        .btn-submit { background: #1a73e8; color: white; padding: 10px 24px; }
         .btn-submit:hover { background: #1557b0; }
 
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: #999;
-        }
+        .empty-state { text-align: center; padding: 60px 20px; color: #999; }
         .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
         .empty-state p { font-size: 15px; }
 
         .toast {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 12px 24px;
-            border-radius: 8px;
-            color: white;
-            font-size: 14px;
-            z-index: 2000;
-            transform: translateX(120%);
-            transition: transform 0.3s ease;
+            position: fixed; top: 20px; right: 20px;
+            padding: 12px 24px; border-radius: 8px; color: white;
+            font-size: 14px; z-index: 2000;
+            transform: translateX(120%); transition: transform 0.3s ease;
         }
         .toast.show { transform: translateX(0); }
         .toast-success { background: #28a745; }
         .toast-error { background: #dc3545; }
+
+        /* ---- 连接调度面板 ---- */
+        .dispatch-layout {
+            display: flex; gap: 16px; min-height: 500px;
+        }
+        .dispatch-panel {
+            flex: 1; background: white; border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08); display: flex; flex-direction: column;
+        }
+        .dispatch-panel-header {
+            padding: 14px 18px; border-bottom: 1px solid #eee;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .dispatch-panel-header h3 { font-size: 15px; font-weight: 600; white-space: nowrap; }
+        .dispatch-panel-header select {
+            flex: 1; padding: 7px 10px; border: 1px solid #ddd;
+            border-radius: 6px; font-size: 13px; outline: none;
+        }
+        .dispatch-panel-header select:focus { border-color: #1a73e8; }
+        .dispatch-list {
+            flex: 1; overflow-y: auto; padding: 8px;
+        }
+        .dispatch-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px; border-bottom: 1px solid #f5f5f5;
+            font-size: 13px; cursor: pointer; border-radius: 6px;
+            transition: background 0.15s;
+        }
+        .dispatch-item:hover { background: #f0f4ff; }
+        .dispatch-item.selected { background: #e3effe; }
+        .dispatch-item input[type=checkbox] { flex-shrink: 0; }
+        .dispatch-item-info { flex: 1; min-width: 0; }
+        .dispatch-item-name { font-weight: 600; margin-bottom: 2px; }
+        .dispatch-item-detail { color: #888; font-size: 12px; }
+        .dispatch-actions {
+            display: flex; flex-direction: column; justify-content: center;
+            gap: 12px; padding: 0 8px; align-items: center;
+        }
+        .dispatch-actions .btn { min-width: 100px; justify-content: center; font-size: 13px; padding: 8px 16px; }
+        .btn-move { background: #ff9800; color: white; }
+        .btn-move:hover { background: #f57c00; }
+        .btn-copy { background: #2196f3; color: white; }
+        .btn-copy:hover { background: #1976d2; }
+        .dispatch-bar {
+            padding: 10px 18px; border-top: 1px solid #eee;
+            display: flex; align-items: center; gap: 12px; font-size: 13px; color: #666;
+        }
+        .dispatch-bar label { cursor: pointer; }
+        .dispatch-empty {
+            flex: 1; display: flex; align-items: center; justify-content: center;
+            color: #bbb; font-size: 14px;
+        }
     </style>
 </head>
 <body>
+
+<!-- ====== 登录页 ====== -->
+<div class="login-overlay" id="loginOverlay">
+    <div class="login-box">
+        <h2>🖥️ 远程连接管理器</h2>
+        <p class="login-sub">请输入账号密码登录</p>
+        <input type="text" id="loginUsername" placeholder="用户名" autofocus>
+        <input type="password" id="loginPassword" placeholder="密码">
+        <button class="login-btn" onclick="doLogin()">登  录</button>
+        <div class="login-error" id="loginError"></div>
+    </div>
+</div>
+
+<!-- ====== 主内容 ====== -->
+<div class="main-content hidden" id="mainContent">
 
 <div class="header">
     <div>
         <h1>🖥️ 远程连接管理器</h1>
         <div class="subtitle">管理所有远程桌面连接配置</div>
     </div>
-    <button class="btn btn-add" onclick="openAddModal()">➕ 添加连接</button>
+    <div class="header-right">
+        <span class="user-info" id="currentUser"></span>
+        <button class="btn btn-logout" onclick="doLogout()">退出登录</button>
+    </div>
 </div>
 
+<div class="tabs">
+    <button class="tab-btn active" data-tab="connections" onclick="switchTab('connections')">📡 连接管理</button>
+    <button class="tab-btn" data-tab="users" onclick="switchTab('users')" id="tabUsersBtn" style="display:none;">👥 权限配置</button>
+    <button class="tab-btn" data-tab="groups" onclick="switchTab('groups')" id="tabGroupsBtn" style="display:none;">📂 组别管理</button>
+    <button class="tab-btn" data-tab="dispatch" onclick="switchTab('dispatch')" id="tabDispatchBtn" style="display:none;">🔀 连接调度</button>
+</div>
+
+<!-- ====== Tab 1: 连接管理 ====== -->
+<div class="tab-content active" id="tab-connections">
 <div class="container">
     <div class="stats">
         <div class="stat-card">
@@ -339,34 +380,130 @@
 
     <div class="table-card">
         <div class="table-header">
-            <h2>连接列表</h2>
-            <input type="text" class="search-box" placeholder="🔍 搜索名称或IP..." oninput="filterTable(this.value)">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <h2>连接列表</h2>
+                <span class="group-badge" id="connGroupLabel" style="display:none;"></span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;">
+                <select class="search-box" id="groupFilter" onchange="onGroupFilterChange()" style="width:140px;display:none;">
+                    <option value="">全部分组</option>
+                </select>
+                <input type="text" class="search-box" placeholder="🔍 搜索名称或IP..." oninput="filterTable(this.value)">
+                <button class="btn btn-add" onclick="openAddModal()" id="addConnBtn" style="display:none;">➕ 添加连接</button>
+            </div>
         </div>
         <table>
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>名称</th>
-                    <th>IP地址</th>
-                    <th>端口</th>
-                    <th>账号</th>
-                    <th>密码</th>
-                    <th>屏幕模式</th>
-                    <th>备注</th>
-                    <th>操作</th>
+                    <th>ID</th><th>名称</th><th>IP地址</th><th>端口</th>
+                    <th>账号</th><th>密码</th><th>屏幕模式</th><th>备注</th><th id="connActionTh">操作</th>
                 </tr>
             </thead>
-            <tbody id="connectionTable">
-            </tbody>
+            <tbody id="connectionTable"></tbody>
         </table>
         <div class="empty-state" id="emptyState" style="display:none;">
             <div class="icon">📡</div>
-            <p>暂无远程连接配置，点击右上角"添加连接"开始</p>
+            <p>暂无远程连接配置，点击"添加连接"开始</p>
         </div>
     </div>
 </div>
+</div>
 
-<!-- 添加/编辑弹窗 -->
+<!-- ====== Tab 2: 权限配置 ====== -->
+<div class="tab-content" id="tab-users">
+<div class="container">
+    <div class="table-card">
+        <div class="table-header">
+            <h2>用户管理</h2>
+            <button class="btn btn-add" onclick="openUserModal()" id="addUserBtn">➕ 添加用户</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th><th>用户名</th><th>角色</th><th>组别</th><th>创建时间</th><th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="userTable"></tbody>
+        </table>
+        <div class="empty-state" id="userEmptyState" style="display:none;">
+            <div class="icon">👤</div>
+            <p>暂无用户，点击"添加用户"创建</p>
+        </div>
+        <div id="noPermission" style="display:none;text-align:center;padding:40px;color:#999;">
+            <p style="font-size:16px;">⚠️ 仅管理员可管理用户</p>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- ====== Tab 3: 组别管理 (仅超级管理员) ====== -->
+<div class="tab-content" id="tab-groups">
+<div class="container">
+    <div class="table-card">
+        <div class="table-header">
+            <h2>组别管理</h2>
+            <button class="btn btn-add" onclick="openGroupModal()">➕ 新建组别</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th><th>组别名称</th><th>描述</th><th>用户数</th><th>连接数</th><th>创建时间</th><th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="groupTable"></tbody>
+        </table>
+        <div class="empty-state" id="groupEmptyState" style="display:none;">
+            <div class="icon">📂</div>
+            <p>暂无组别，点击"新建组别"创建</p>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- ====== Tab 4: 连接调度 (仅超级管理员) ====== -->
+<div class="tab-content" id="tab-dispatch">
+<div class="container" style="max-width:1400px;">
+    <div class="dispatch-layout">
+        <div class="dispatch-panel">
+            <div class="dispatch-panel-header">
+                <h3>源组别</h3>
+                <select id="dispatchSourceGroup" onchange="loadDispatchSource()">
+                    <option value="0">未分组</option>
+                </select>
+            </div>
+            <div class="dispatch-list" id="dispatchSourceList">
+                <div class="dispatch-empty">请选择源组别</div>
+            </div>
+            <div class="dispatch-bar">
+                <label><input type="checkbox" id="dispatchSelectAll" onchange="toggleDispatchSelectAll()"> 全选</label>
+                <span id="dispatchSelectedCount">已选 0 项</span>
+            </div>
+        </div>
+        <div class="dispatch-actions">
+            <button class="btn btn-move" onclick="dispatchMove()">➜ 移动到</button>
+            <button class="btn btn-copy" onclick="dispatchCopy()">❐ 复制到</button>
+        </div>
+        <div class="dispatch-panel">
+            <div class="dispatch-panel-header">
+                <h3>目标组别</h3>
+                <select id="dispatchTargetGroup">
+                    <option value="0">未分组</option>
+                </select>
+            </div>
+            <div class="dispatch-list" id="dispatchTargetList">
+                <div class="dispatch-empty">请选择目标组别</div>
+            </div>
+            <div class="dispatch-bar">
+                <span id="dispatchTargetCount">0 条连接</span>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+</div><!-- /main-content -->
+
+<!-- ====== 连接弹窗 ====== -->
 <div class="modal-overlay" id="modalOverlay">
     <div class="modal">
         <div class="modal-header">
@@ -399,13 +536,19 @@
                     <input type="password" id="formPassword" placeholder="输入密码">
                 </div>
             </div>
-            <div class="form-group">
-                <label>屏幕模式</label>
-                <select id="formScreen">
-                    <option value="single">单屏幕</option>
-                    <option value="dual">双屏幕</option>
-                    <option value="fullscreen">全屏</option>
-                </select>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>屏幕模式</label>
+                    <select id="formScreen">
+                        <option value="single">单屏幕</option>
+                        <option value="dual">双屏幕</option>
+                        <option value="fullscreen">全屏</option>
+                    </select>
+                </div>
+                <div class="form-group" id="connGroupField" style="display:none;">
+                    <label>所属组别</label>
+                    <select id="formGroupId"></select>
+                </div>
             </div>
             <div class="form-group">
                 <label>备注</label>
@@ -419,17 +562,254 @@
     </div>
 </div>
 
+<!-- ====== 用户弹窗 ====== -->
+<div class="modal-overlay" id="userModalOverlay">
+    <div class="modal" style="width:420px;">
+        <div class="modal-header">
+            <h3 id="userModalTitle">添加用户</h3>
+            <button class="modal-close" onclick="closeUserModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="editUserId">
+            <div class="form-group">
+                <label>用户名 <span style="color:red">*</span></label>
+                <input type="text" id="userFormName" placeholder="请输入用户名">
+            </div>
+            <div class="form-group">
+                <label>密码 <span id="pwdRequired" style="color:red">*</span></label>
+                <input type="password" id="userFormPassword" placeholder="请输入密码">
+                <small id="pwdHint" style="color:#999;display:none;">留空则不修改密码</small>
+            </div>
+            <div class="form-group">
+                <label>角色</label>
+                <select id="userFormRole">
+                    <option value="user">普通用户</option>
+                    <option value="admin">管理员</option>
+                </select>
+                <small id="roleHint" style="color:#999;display:none;">仅超级管理员可设置管理员角色</small>
+            </div>
+            <div class="form-group" id="userGroupField" style="display:none;">
+                <label>所属组别</label>
+                <div id="userGroupCheckboxes" style="max-height:150px;overflow-y:auto;border:1px solid #ddd;border-radius:6px;padding:8px;"></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-cancel" onclick="closeUserModal()">取消</button>
+            <button class="btn btn-submit" onclick="submitUserForm()">保存</button>
+        </div>
+    </div>
+</div>
+
 <!-- Toast -->
 <div class="toast" id="toast"></div>
+
+<!-- ====== 组别弹窗 ====== -->
+<div class="modal-overlay" id="groupModalOverlay">
+    <div class="modal" style="width:420px;">
+        <div class="modal-header">
+            <h3 id="groupModalTitle">新建组别</h3>
+            <button class="modal-close" onclick="closeGroupModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="editGroupId">
+            <div class="form-group">
+                <label>组别名称 <span style="color:red">*</span></label>
+                <input type="text" id="groupFormName" placeholder="如：开发组、运维组">
+            </div>
+            <div class="form-group">
+                <label>描述</label>
+                <textarea id="groupFormDesc" rows="2" placeholder="可选描述信息"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-cancel" onclick="closeGroupModal()">取消</button>
+            <button class="btn btn-submit" onclick="submitGroupForm()">保存</button>
+        </div>
+    </div>
+</div>
 
 <script>
 const API_BASE = window.location.origin + '/api';
 let allConnections = [];
+let allGroups = [];
+let currentUserInfo = null;
+let currentGroupFilter = ''; // 超管分组筛选值：'' = 全部
 
-// 加载连接列表
+// ========== 认证 ==========
+function getAuthHeaders() {
+    const creds = sessionStorage.getItem('auth');
+    if (!creds) return {};
+    return { 'Authorization': 'Basic ' + btoa(creds) };
+}
+
+function authFetch(url, options = {}) {
+    options.headers = { ...getAuthHeaders(), ...(options.headers || {}) };
+    return fetch(url, options);
+}
+
+// ========== 角色判断 ==========
+function isSuperadmin() { return currentUserInfo && currentUserInfo.role === 'superadmin'; }
+function isAdmin() { return currentUserInfo && currentUserInfo.role === 'admin'; }
+function isAdminOrAbove() { return isSuperadmin() || isAdmin(); }
+
+// ========== 用户组别辅助 ==========
+function getUserGroups() { return (currentUserInfo && currentUserInfo.groups) ? currentUserInfo.groups : []; }
+function getUserGroupIDs() { return getUserGroups().map(g => g.id); }
+
+// ========== 登录 ==========
+document.getElementById('loginPassword').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLogin();
+});
+
+async function doLogin() {
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const errorEl = document.getElementById('loginError');
+
+    if (!username || !password) {
+        errorEl.textContent = '请输入用户名和密码';
+        return;
+    }
+
+    errorEl.textContent = '正在登录...';
+
+    try {
+        const res = await fetch(`${API_BASE}/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (data.code === 0) {
+            sessionStorage.setItem('auth', username + ':' + password);
+            currentUserInfo = data.data;
+            document.getElementById('loginOverlay').classList.add('hidden');
+            document.getElementById('mainContent').classList.remove('hidden');
+            document.getElementById('currentUser').textContent = '👤 ' + username + getRoleLabel(currentUserInfo.role);
+
+            // 加载组别列表
+            await loadGroups();
+            // 根据角色设置UI
+            setupUIByRole();
+            // 加载数据
+            loadConnections();
+            if (isAdminOrAbove()) loadUsers();
+        } else {
+            errorEl.textContent = data.message || '登录失败';
+        }
+    } catch (err) {
+        errorEl.textContent = '无法连接服务器: ' + err.message;
+    }
+}
+
+function setupUIByRole() {
+    // Tab 可见性
+    document.getElementById('tabGroupsBtn').style.display = isSuperadmin() ? '' : 'none';
+    document.getElementById('tabUsersBtn').style.display = isAdminOrAbove() ? '' : 'none';
+    document.getElementById('tabDispatchBtn').style.display = isSuperadmin() ? '' : 'none';
+
+    // 连接列表 - 分组筛选下拉
+    const groupFilter = document.getElementById('groupFilter');
+    const connGroupLabel = document.getElementById('connGroupLabel');
+    const userGroups = getUserGroups();
+
+    if (isSuperadmin()) {
+        groupFilter.style.display = '';
+        connGroupLabel.style.display = 'none';
+        populateGroupFilter();
+    } else if (userGroups.length > 1) {
+        // 多组用户：显示组别筛选（客户端过滤）
+        groupFilter.style.display = '';
+        connGroupLabel.style.display = 'none';
+        groupFilter.innerHTML = '<option value="">全部分组</option>' +
+            userGroups.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('');
+    } else if (userGroups.length === 1) {
+        groupFilter.style.display = 'none';
+        connGroupLabel.style.display = '';
+        connGroupLabel.className = 'group-badge';
+        connGroupLabel.textContent = userGroups[0].name;
+    } else {
+        groupFilter.style.display = 'none';
+        connGroupLabel.style.display = '';
+        connGroupLabel.className = 'group-badge group-none';
+        connGroupLabel.textContent = '未分组';
+    }
+
+    // 添加连接按钮 (超管和管理员可见，普通用户隐藏)
+    document.getElementById('addConnBtn').style.display = isAdminOrAbove() ? '' : 'none';
+
+    // 操作列 (普通用户隐藏)
+    document.getElementById('connActionTh').style.display = isAdminOrAbove() ? '' : 'none';
+}
+
+function doLogout() {
+    sessionStorage.removeItem('auth');
+    currentUserInfo = null;
+    currentGroupFilter = '';
+    document.getElementById('loginOverlay').classList.remove('hidden');
+    document.getElementById('mainContent').classList.add('hidden');
+    document.getElementById('loginUsername').value = '';
+    document.getElementById('loginPassword').value = '';
+    document.getElementById('loginError').textContent = '';
+}
+
+// ========== Tab 切换 ==========
+function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+    document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+    document.getElementById(`tab-${tab}`).classList.add('active');
+
+    if (tab === 'users') {
+        if (isAdminOrAbove()) {
+            document.getElementById('noPermission').style.display = 'none';
+            document.getElementById('addUserBtn').style.display = '';
+            loadUsers();
+        } else {
+            document.getElementById('noPermission').style.display = 'block';
+            document.getElementById('userTable').innerHTML = '';
+            document.getElementById('addUserBtn').style.display = 'none';
+        }
+    }
+    if (tab === 'groups') {
+        loadGroups();
+    }
+    if (tab === 'dispatch') {
+        initDispatchPanel();
+    }
+}
+
+// ========== 分组筛选 ==========
+function populateGroupFilter() {
+    const sel = document.getElementById('groupFilter');
+    sel.innerHTML = '<option value="">全部分组</option>' +
+        '<option value="0">未分组</option>' +
+        allGroups.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('');
+    sel.value = currentGroupFilter;
+}
+
+function onGroupFilterChange() {
+    currentGroupFilter = document.getElementById('groupFilter').value;
+    if (isSuperadmin()) {
+        loadConnections(); // 超管：服务端过滤
+    } else {
+        // 非超管多组：客户端过滤
+        const filtered = currentGroupFilter === '' ? allConnections :
+            allConnections.filter(c => c.group_id === parseInt(currentGroupFilter));
+        renderTable(filtered);
+        updateStats(filtered);
+    }
+}
+
+// ========== 连接管理 ==========
 async function loadConnections() {
     try {
-        const res = await fetch(`${API_BASE}/connections`);
+        let url = `${API_BASE}/connections`;
+        // 超管带分组筛选参数
+        if (isSuperadmin() && currentGroupFilter !== '') {
+            url += `?group_id=${currentGroupFilter}`;
+        }
+        const res = await authFetch(url);
         const data = await res.json();
         if (data.code === 0) {
             allConnections = data.data || [];
@@ -443,17 +823,16 @@ async function loadConnections() {
     }
 }
 
-// 渲染表格
 function renderTable(connections) {
     const tbody = document.getElementById('connectionTable');
     const empty = document.getElementById('emptyState');
+    const canEdit = isAdminOrAbove();
 
     if (!connections || connections.length === 0) {
         tbody.innerHTML = '';
         empty.style.display = 'block';
         return;
     }
-
     empty.style.display = 'none';
 
     tbody.innerHTML = connections.map(conn => {
@@ -475,22 +854,20 @@ function renderTable(connections) {
             </td>
             <td>${screenLabel}</td>
             <td>${escapeHtml(conn.remark || '-')}</td>
-            <td class="actions">
+            ${canEdit ? `<td class="actions">
                 <button class="btn btn-edit" onclick='editConnection(${JSON.stringify(conn).replace(/'/g, "&#39;")})'>编辑</button>
                 <button class="btn btn-danger" onclick="deleteConnection(${conn.id}, '${escapeHtml(conn.name || conn.ip)}')">删除</button>
-            </td>
+            </td>` : ''}
         </tr>`;
     }).join('');
 }
 
-// 更新统计
 function updateStats(connections) {
     document.getElementById('totalCount').textContent = connections.length;
     document.getElementById('singleCount').textContent = connections.filter(c => c.screen === 'single').length;
     document.getElementById('dualCount').textContent = connections.filter(c => c.screen === 'dual').length;
 }
 
-// 搜索过滤
 function filterTable(keyword) {
     const filtered = allConnections.filter(c =>
         (c.name || '').toLowerCase().includes(keyword.toLowerCase()) ||
@@ -500,20 +877,13 @@ function filterTable(keyword) {
     renderTable(filtered);
 }
 
-// 密码显示/隐藏
 function togglePassword(id, pwd) {
     const el = document.getElementById(`pwd-${id}`);
     const toggle = el.nextElementSibling;
-    if (toggle.textContent === '显示') {
-        el.textContent = pwd;
-        toggle.textContent = '隐藏';
-    } else {
-        el.textContent = '••••••';
-        toggle.textContent = '显示';
-    }
+    if (toggle.textContent === '显示') { el.textContent = pwd; toggle.textContent = '隐藏'; }
+    else { el.textContent = '••••••'; toggle.textContent = '显示'; }
 }
 
-// 打开添加弹窗
 function openAddModal() {
     document.getElementById('modalTitle').textContent = '添加连接';
     document.getElementById('editId').value = '';
@@ -524,10 +894,23 @@ function openAddModal() {
     document.getElementById('formPassword').value = '';
     document.getElementById('formScreen').value = 'single';
     document.getElementById('formRemark').value = '';
+
+    // 超管或多组用户：显示组别选择
+    const userGroups = getUserGroups();
+    if (isSuperadmin()) {
+        document.getElementById('connGroupField').style.display = '';
+        const defaultGroup = currentGroupFilter !== '' ? parseInt(currentGroupFilter) : 0;
+        populateGroupSelect('formGroupId', defaultGroup);
+    } else if (userGroups.length > 1) {
+        document.getElementById('connGroupField').style.display = '';
+        const defaultGroup = currentGroupFilter !== '' ? parseInt(currentGroupFilter) : userGroups[0].id;
+        populateUserGroupSelect('formGroupId', defaultGroup);
+    } else {
+        document.getElementById('connGroupField').style.display = 'none';
+    }
     document.getElementById('modalOverlay').classList.add('active');
 }
 
-// 编辑连接
 function editConnection(conn) {
     document.getElementById('modalTitle').textContent = '编辑连接';
     document.getElementById('editId').value = conn.id;
@@ -538,15 +921,23 @@ function editConnection(conn) {
     document.getElementById('formPassword').value = conn.password;
     document.getElementById('formScreen').value = conn.screen || 'single';
     document.getElementById('formRemark').value = conn.remark || '';
+
+    // 超管或多组用户：显示组别选择
+    const userGroups = getUserGroups();
+    if (isSuperadmin()) {
+        document.getElementById('connGroupField').style.display = '';
+        populateGroupSelect('formGroupId', conn.group_id || 0);
+    } else if (userGroups.length > 1) {
+        document.getElementById('connGroupField').style.display = '';
+        populateUserGroupSelect('formGroupId', conn.group_id || userGroups[0].id);
+    } else {
+        document.getElementById('connGroupField').style.display = 'none';
+    }
     document.getElementById('modalOverlay').classList.add('active');
 }
 
-// 关闭弹窗
-function closeModal() {
-    document.getElementById('modalOverlay').classList.remove('active');
-}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('active'); }
 
-// 提交表单
 async function submitForm() {
     const id = document.getElementById('editId').value;
     const payload = {
@@ -559,31 +950,29 @@ async function submitForm() {
         remark: document.getElementById('formRemark').value.trim()
     };
 
-    if (!payload.ip) {
-        showToast('请输入IP地址', 'error');
-        return;
+    // 超管或多组用户可设置组别
+    if (isSuperadmin() || getUserGroups().length > 1) {
+        payload.group_id = parseInt(document.getElementById('formGroupId').value) || 0;
     }
-    if (!payload.username) {
-        showToast('请输入登录账号', 'error');
-        return;
-    }
+
+    if (!payload.ip) { showToast('请输入IP地址', 'error'); return; }
+    if (!payload.username) { showToast('请输入登录账号', 'error'); return; }
 
     try {
         let res;
         if (id) {
-            res = await fetch(`${API_BASE}/connections/${id}`, {
+            res = await authFetch(`${API_BASE}/connections/${id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
         } else {
-            res = await fetch(`${API_BASE}/connections`, {
+            res = await authFetch(`${API_BASE}/connections`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
         }
-
         const data = await res.json();
         if (data.code === 0) {
             showToast(id ? '更新成功' : '添加成功', 'success');
@@ -592,30 +981,182 @@ async function submitForm() {
         } else {
             showToast(data.message, 'error');
         }
-    } catch (err) {
-        showToast('操作失败: ' + err.message, 'error');
-    }
+    } catch (err) { showToast('操作失败: ' + err.message, 'error'); }
 }
 
-// 删除连接
 async function deleteConnection(id, name) {
     if (!confirm(`确定要删除连接 "${name}" 吗？`)) return;
-
     try {
-        const res = await fetch(`${API_BASE}/connections/${id}`, { method: 'DELETE' });
+        const res = await authFetch(`${API_BASE}/connections/${id}`, { method: 'DELETE' });
         const data = await res.json();
-        if (data.code === 0) {
-            showToast('删除成功', 'success');
-            loadConnections();
-        } else {
-            showToast(data.message, 'error');
-        }
-    } catch (err) {
-        showToast('删除失败: ' + err.message, 'error');
-    }
+        if (data.code === 0) { showToast('删除成功', 'success'); loadConnections(); }
+        else { showToast(data.message, 'error'); }
+    } catch (err) { showToast('删除失败: ' + err.message, 'error'); }
 }
 
-// Toast 提示
+// ========== 用户管理 ==========
+async function loadUsers() {
+    try {
+        const res = await authFetch(`${API_BASE}/users`);
+        const data = await res.json();
+        if (data.code === 0) { renderUserTable(data.data || []); }
+        else { showToast(data.message, 'error'); }
+    } catch (err) { showToast('获取用户列表失败: ' + err.message, 'error'); }
+}
+
+function renderUserTable(users) {
+    const tbody = document.getElementById('userTable');
+    const empty = document.getElementById('userEmptyState');
+
+    if (!users || users.length === 0) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+
+    tbody.innerHTML = users.map(u => {
+        const roleLabel = u.role === 'superadmin'
+            ? '<span class="role-badge role-superadmin">超级管理员</span>'
+            : u.role === 'admin'
+            ? '<span class="role-badge role-admin">管理员</span>'
+            : '<span class="role-badge role-user">普通用户</span>';
+        const created = u.created_at ? new Date(u.created_at).toLocaleString('zh-CN') : '-';
+        const isSA = u.role === 'superadmin';
+        const isCurrentUser = currentUserInfo && currentUserInfo.id === u.id;
+        const myRole = currentUserInfo ? currentUserInfo.role : 'user';
+        const canEdit = isSA ? (myRole === 'superadmin') : (myRole === 'superadmin' || (myRole === 'admin' && u.role === 'user'));
+        const canDelete = !isSA && !isCurrentUser && (myRole === 'superadmin' || (myRole === 'admin' && u.role === 'user'));
+        return `<tr>
+            <td>${u.id}</td>
+            <td><strong>${escapeHtml(u.username)}</strong>${isSA ? ' 👑' : ''}</td>
+            <td>${roleLabel}</td>
+            <td>${getGroupBadges(u.groups)}</td>
+            <td>${created}</td>
+            <td class="actions">
+                ${canEdit ? `<button class="btn btn-edit" onclick='editUser(${JSON.stringify(u).replace(/'/g, "&#39;")})'>编辑</button>` : ''}
+                ${canDelete ? `<button class="btn btn-danger" onclick="deleteUser(${u.id}, '${escapeHtml(u.username)}')">删除</button>` : ''}
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+function openUserModal() {
+    document.getElementById('userModalTitle').textContent = '添加用户';
+    document.getElementById('editUserId').value = '';
+    document.getElementById('userFormName').value = '';
+    document.getElementById('userFormPassword').value = '';
+    document.getElementById('userFormRole').value = 'user';
+    document.getElementById('pwdRequired').style.display = '';
+    document.getElementById('pwdHint').style.display = 'none';
+
+    const roleSelect = document.getElementById('userFormRole');
+    const roleHint = document.getElementById('roleHint');
+    if (isAdmin()) {
+        roleSelect.disabled = true;
+        roleSelect.value = 'user';
+        roleHint.style.display = 'block';
+        roleHint.textContent = '仅超级管理员可设置管理员角色';
+    } else {
+        roleSelect.disabled = false;
+        roleHint.style.display = 'none';
+    }
+
+    // 组别选择: 复选框多选
+    const groupField = document.getElementById('userGroupField');
+    groupField.style.display = '';
+    if (isSuperadmin()) {
+        populateUserGroupCheckboxes([]);
+    } else if (isAdmin()) {
+        // 管理员新建用户默认选中自己的所有组
+        populateUserGroupCheckboxes(getUserGroupIDs());
+    }
+
+    document.getElementById('userModalOverlay').classList.add('active');
+}
+
+function editUser(u) {
+    document.getElementById('userModalTitle').textContent = '编辑用户';
+    document.getElementById('editUserId').value = u.id;
+    document.getElementById('userFormName').value = u.username;
+    document.getElementById('userFormPassword').value = '';
+    document.getElementById('userFormRole').value = u.role || 'user';
+    document.getElementById('pwdRequired').style.display = 'none';
+    document.getElementById('pwdHint').style.display = 'block';
+
+    const roleSelect = document.getElementById('userFormRole');
+    const roleHint = document.getElementById('roleHint');
+    if (u.role === 'superadmin') {
+        roleSelect.disabled = true;
+        roleHint.textContent = '超级管理员角色不可修改';
+        roleHint.style.display = 'block';
+    } else if (isAdmin()) {
+        roleSelect.disabled = true;
+        roleHint.textContent = '仅超级管理员可修改角色';
+        roleHint.style.display = 'block';
+    } else {
+        roleSelect.disabled = false;
+        roleHint.style.display = 'none';
+    }
+
+    // 组别: 复选框多选
+    const groupField = document.getElementById('userGroupField');
+    groupField.style.display = '';
+    const userGroupIds = (u.groups || []).map(g => g.id);
+    populateUserGroupCheckboxes(userGroupIds);
+
+    document.getElementById('userModalOverlay').classList.add('active');
+}
+
+function closeUserModal() { document.getElementById('userModalOverlay').classList.remove('active'); }
+
+async function submitUserForm() {
+    const id = document.getElementById('editUserId').value;
+    const checkboxes = document.querySelectorAll('input[name="userGroupIds"]:checked');
+    const groupIds = Array.from(checkboxes).map(cb => parseInt(cb.value));
+    const payload = {
+        username: document.getElementById('userFormName').value.trim(),
+        password: document.getElementById('userFormPassword').value,
+        role: document.getElementById('userFormRole').value,
+        group_ids: groupIds
+    };
+
+    if (!payload.username) { showToast('请输入用户名', 'error'); return; }
+    if (!id && !payload.password) { showToast('请输入密码', 'error'); return; }
+
+    try {
+        let res;
+        if (id) {
+            res = await authFetch(`${API_BASE}/users/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        } else {
+            res = await authFetch(`${API_BASE}/users`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        }
+        const data = await res.json();
+        if (data.code === 0) {
+            showToast(id ? '更新成功' : '创建成功', 'success');
+            closeUserModal();
+            loadUsers();
+            // 同步更新组别统计
+            loadGroups();
+        } else { showToast(data.message, 'error'); }
+    } catch (err) { showToast('操作失败: ' + err.message, 'error'); }
+}
+
+async function deleteUser(id, username) {
+    if (!confirm(`确定要删除用户 "${username}" 吗？`)) return;
+    try {
+        const res = await authFetch(`${API_BASE}/users/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.code === 0) { showToast('删除成功', 'success'); loadUsers(); loadGroups(); }
+        else { showToast(data.message, 'error'); }
+    } catch (err) { showToast('删除失败: ' + err.message, 'error'); }
+}
+
+// ========== 工具函数 ==========
 function showToast(msg, type = 'success') {
     const toast = document.getElementById('toast');
     toast.textContent = msg;
@@ -623,15 +1164,314 @@ function showToast(msg, type = 'success') {
     setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
-// HTML转义
 function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
 }
 
-// 初始化
-loadConnections();
+function getRoleLabel(role) {
+    if (role === 'superadmin') return ' (超级管理员)';
+    if (role === 'admin') return ' (管理员)';
+    return '';
+}
+
+// ========== 组别管理 ==========
+function getGroupName(groupId) {
+    if (!groupId) return '未分组';
+    const g = allGroups.find(g => g.id === groupId);
+    return g ? g.name : '未分组';
+}
+
+function getGroupBadge(groupId) {
+    if (!groupId) return '<span class="group-badge group-none">未分组</span>';
+    const name = getGroupName(groupId);
+    if (name === '未分组') return '<span class="group-badge group-none">未分组</span>';
+    return `<span class="group-badge">${escapeHtml(name)}</span>`;
+}
+
+function getGroupBadges(groups) {
+    if (!groups || groups.length === 0) return '<span class="group-badge group-none">未分组</span>';
+    return groups.map(g => `<span class="group-badge" style="margin-right:4px;">${escapeHtml(g.name)}</span>`).join('');
+}
+
+function populateUserGroupCheckboxes(selectedGroupIDs) {
+    const container = document.getElementById('userGroupCheckboxes');
+    const availableGroups = isSuperadmin() ? allGroups : getUserGroups();
+    if (availableGroups.length === 0) {
+        container.innerHTML = '<span style="color:#999;font-size:13px;">暂无可选组别</span>';
+        return;
+    }
+    container.innerHTML = availableGroups.map(g => {
+        const checked = selectedGroupIDs.includes(g.id) ? ' checked' : '';
+        return `<label style="display:block;padding:4px 0;cursor:pointer;font-size:14px;">
+            <input type="checkbox" name="userGroupIds" value="${g.id}"${checked} style="margin-right:6px;">
+            ${escapeHtml(g.name)}
+        </label>`;
+    }).join('');
+}
+
+function populateUserGroupSelect(selectId, selectedValue) {
+    const sel = document.getElementById(selectId);
+    const groups = getUserGroups();
+    sel.innerHTML = groups.map(g =>
+        `<option value="${g.id}"${g.id === selectedValue ? ' selected' : ''}>${escapeHtml(g.name)}</option>`
+    ).join('');
+}
+
+function populateGroupSelect(selectId, selectedValue) {
+    const sel = document.getElementById(selectId);
+    sel.innerHTML = '<option value="0">未分组</option>' +
+        allGroups.map(g => `<option value="${g.id}"${g.id === selectedValue ? ' selected' : ''}>${escapeHtml(g.name)}</option>`).join('');
+}
+
+async function loadGroups() {
+    try {
+        const res = await authFetch(`${API_BASE}/groups`);
+        const data = await res.json();
+        if (data.code === 0) {
+            allGroups = data.data || [];
+            renderGroupTable(allGroups);
+            // 刷新超管的分组筛选下拉
+            if (isSuperadmin()) populateGroupFilter();
+        }
+    } catch (err) {
+        // 静默失败
+    }
+}
+
+function renderGroupTable(groups) {
+    const tbody = document.getElementById('groupTable');
+    const empty = document.getElementById('groupEmptyState');
+    if (!tbody) return;
+
+    if (!groups || groups.length === 0) {
+        tbody.innerHTML = '';
+        if (empty) empty.style.display = 'block';
+        return;
+    }
+    if (empty) empty.style.display = 'none';
+
+    tbody.innerHTML = groups.map(g => {
+        const created = g.created_at ? new Date(g.created_at).toLocaleString('zh-CN') : '-';
+        const userCount = g.user_count || 0;
+        const connCount = g.connection_count || 0;
+        return `<tr>
+            <td>${g.id}</td>
+            <td><strong>${escapeHtml(g.name)}</strong></td>
+            <td>${escapeHtml(g.description || '-')}</td>
+            <td>${userCount}</td>
+            <td>${connCount}</td>
+            <td>${created}</td>
+            <td class="actions">
+                <button class="btn btn-edit" onclick='editGroup(${JSON.stringify(g).replace(/'/g, "&#39;")})'>编辑</button>
+                <button class="btn btn-danger" onclick="deleteGroup(${g.id}, '${escapeHtml(g.name)}')">删除</button>
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+function openGroupModal() {
+    document.getElementById('groupModalTitle').textContent = '新建组别';
+    document.getElementById('editGroupId').value = '';
+    document.getElementById('groupFormName').value = '';
+    document.getElementById('groupFormDesc').value = '';
+    document.getElementById('groupModalOverlay').classList.add('active');
+}
+
+function editGroup(g) {
+    document.getElementById('groupModalTitle').textContent = '编辑组别';
+    document.getElementById('editGroupId').value = g.id;
+    document.getElementById('groupFormName').value = g.name || '';
+    document.getElementById('groupFormDesc').value = g.description || '';
+    document.getElementById('groupModalOverlay').classList.add('active');
+}
+
+function closeGroupModal() { document.getElementById('groupModalOverlay').classList.remove('active'); }
+
+async function submitGroupForm() {
+    const id = document.getElementById('editGroupId').value;
+    const payload = {
+        name: document.getElementById('groupFormName').value.trim(),
+        description: document.getElementById('groupFormDesc').value.trim()
+    };
+
+    if (!payload.name) { showToast('请输入组别名称', 'error'); return; }
+
+    try {
+        let res;
+        if (id) {
+            res = await authFetch(`${API_BASE}/groups/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        } else {
+            res = await authFetch(`${API_BASE}/groups`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        }
+        const data = await res.json();
+        if (data.code === 0) {
+            showToast(id ? '更新成功' : '创建成功', 'success');
+            closeGroupModal();
+            loadGroups();
+        } else { showToast(data.message, 'error'); }
+    } catch (err) { showToast('操作失败: ' + err.message, 'error'); }
+}
+
+async function deleteGroup(id, name) {
+    if (!confirm(`确定要删除组别 "${name}" 吗？\n注意：组别下不能有用户或连接`)) return;
+    try {
+        const res = await authFetch(`${API_BASE}/groups/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.code === 0) { showToast('删除成功', 'success'); loadGroups(); }
+        else { showToast(data.message, 'error'); }
+    } catch (err) { showToast('删除失败: ' + err.message, 'error'); }
+}
+
+// ========== 连接调度面板 ==========
+let dispatchSourceConns = [];
+let dispatchTargetConns = [];
+
+function initDispatchPanel() {
+    const srcSel = document.getElementById('dispatchSourceGroup');
+    const tgtSel = document.getElementById('dispatchTargetGroup');
+    const opts = '<option value="0">未分组</option>' +
+        allGroups.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('');
+    srcSel.innerHTML = opts;
+    tgtSel.innerHTML = opts;
+    loadDispatchSource();
+    loadDispatchTarget();
+}
+
+async function loadDispatchSource() {
+    const gid = document.getElementById('dispatchSourceGroup').value;
+    try {
+        const res = await authFetch(`${API_BASE}/connections?group_id=${gid}`);
+        const data = await res.json();
+        dispatchSourceConns = (data.code === 0) ? (data.data || []) : [];
+    } catch { dispatchSourceConns = []; }
+    renderDispatchSource();
+}
+
+function renderDispatchSource() {
+    const container = document.getElementById('dispatchSourceList');
+    document.getElementById('dispatchSelectAll').checked = false;
+    updateDispatchSelectedCount();
+    if (dispatchSourceConns.length === 0) {
+        container.innerHTML = '<div class="dispatch-empty">该组暂无连接</div>';
+        return;
+    }
+    container.innerHTML = dispatchSourceConns.map(c =>
+        `<label class="dispatch-item" for="dsc-${c.id}">
+            <input type="checkbox" class="dispatch-cb" id="dsc-${c.id}" value="${c.id}" onchange="updateDispatchSelectedCount()">
+            <div class="dispatch-item-info">
+                <div class="dispatch-item-name">${escapeHtml(c.name || c.ip)}</div>
+                <div class="dispatch-item-detail">${escapeHtml(c.ip)}:${c.port} · ${escapeHtml(c.username)}</div>
+            </div>
+        </label>`
+    ).join('');
+}
+
+async function loadDispatchTarget() {
+    const gid = document.getElementById('dispatchTargetGroup').value;
+    try {
+        const res = await authFetch(`${API_BASE}/connections?group_id=${gid}`);
+        const data = await res.json();
+        dispatchTargetConns = (data.code === 0) ? (data.data || []) : [];
+    } catch { dispatchTargetConns = []; }
+    renderDispatchTarget();
+}
+
+// 监听目标组下拉变化
+document.addEventListener('DOMContentLoaded', () => {
+    const tgtSel = document.getElementById('dispatchTargetGroup');
+    if (tgtSel) tgtSel.addEventListener('change', loadDispatchTarget);
+});
+
+function renderDispatchTarget() {
+    const container = document.getElementById('dispatchTargetList');
+    document.getElementById('dispatchTargetCount').textContent = dispatchTargetConns.length + ' 条连接';
+    if (dispatchTargetConns.length === 0) {
+        container.innerHTML = '<div class="dispatch-empty">该组暂无连接</div>';
+        return;
+    }
+    container.innerHTML = dispatchTargetConns.map(c =>
+        `<div class="dispatch-item" style="cursor:default;">
+            <div class="dispatch-item-info">
+                <div class="dispatch-item-name">${escapeHtml(c.name || c.ip)}</div>
+                <div class="dispatch-item-detail">${escapeHtml(c.ip)}:${c.port} · ${escapeHtml(c.username)}</div>
+            </div>
+        </div>`
+    ).join('');
+}
+
+function toggleDispatchSelectAll() {
+    const checked = document.getElementById('dispatchSelectAll').checked;
+    document.querySelectorAll('.dispatch-cb').forEach(cb => cb.checked = checked);
+    updateDispatchSelectedCount();
+}
+
+function updateDispatchSelectedCount() {
+    const count = document.querySelectorAll('.dispatch-cb:checked').length;
+    document.getElementById('dispatchSelectedCount').textContent = '已选 ' + count + ' 项';
+}
+
+function getSelectedDispatchIds() {
+    return Array.from(document.querySelectorAll('.dispatch-cb:checked')).map(cb => parseInt(cb.value));
+}
+
+async function dispatchMove() {
+    const ids = getSelectedDispatchIds();
+    if (ids.length === 0) { showToast('请先选择要移动的连接', 'error'); return; }
+    const srcGroup = document.getElementById('dispatchSourceGroup');
+    const tgtGroup = document.getElementById('dispatchTargetGroup');
+    const srcName = srcGroup.options[srcGroup.selectedIndex].text;
+    const tgtName = tgtGroup.options[tgtGroup.selectedIndex].text;
+    if (srcGroup.value === tgtGroup.value) { showToast('源组和目标组相同', 'error'); return; }
+    if (!confirm(`确定将 ${ids.length} 条连接从 "${srcName}" 移动到 "${tgtName}" 吗？`)) return;
+    try {
+        const res = await authFetch(`${API_BASE}/connections/batch-move`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ connection_ids: ids, target_group_id: parseInt(tgtGroup.value) })
+        });
+        const data = await res.json();
+        if (data.code === 0) {
+            showToast(`成功移动 ${data.data.moved} 条连接`, 'success');
+            loadDispatchSource();
+            loadDispatchTarget();
+            loadGroups(); // 刷新统计
+        } else { showToast(data.message, 'error'); }
+    } catch (err) { showToast('移动失败: ' + err.message, 'error'); }
+}
+
+async function dispatchCopy() {
+    const ids = getSelectedDispatchIds();
+    if (ids.length === 0) { showToast('请先选择要复制的连接', 'error'); return; }
+    const srcGroup = document.getElementById('dispatchSourceGroup');
+    const tgtGroup = document.getElementById('dispatchTargetGroup');
+    const srcName = srcGroup.options[srcGroup.selectedIndex].text;
+    const tgtName = tgtGroup.options[tgtGroup.selectedIndex].text;
+    if (srcGroup.value === tgtGroup.value) { showToast('源组和目标组相同', 'error'); return; }
+    if (!confirm(`确定将 ${ids.length} 条连接从 "${srcName}" 复制到 "${tgtName}" 吗？`)) return;
+    try {
+        const res = await authFetch(`${API_BASE}/connections/batch-copy`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ connection_ids: ids, target_group_id: parseInt(tgtGroup.value) })
+        });
+        const data = await res.json();
+        if (data.code === 0) {
+            showToast(`成功复制 ${data.data.copied} 条连接`, 'success');
+            loadDispatchTarget();
+            loadGroups();
+        } else { showToast(data.message, 'error'); }
+    } catch (err) { showToast('复制失败: ' + err.message, 'error'); }
+}
 </script>
 </body>
 </html>

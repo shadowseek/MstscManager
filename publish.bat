@@ -14,6 +14,8 @@ echo    4. Compress to RAR/ZIP archive
 echo.
 echo  Usage:
 echo    publish.bat                         Full build + package
+echo    publish.bat -ClientOnly             Client-only package
+echo    publish.bat -ServerOnly             Server-only package
 echo    publish.bat -SkipServerBuild        Skip server compile
 echo    publish.bat -SkipClientBuild        Skip client compile
 echo    publish.bat -Format zip             Force ZIP format

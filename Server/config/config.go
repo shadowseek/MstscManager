@@ -7,8 +7,14 @@ import (
 
 type Config struct {
 	Server   ServerConfig   `json:"server"`
+	Admin    AdminConfig    `json:"admin"`
 	Database DatabaseConfig `json:"database"`
 	MySQL    MySQLConfig    `json:"mysql"`
+}
+
+type AdminConfig struct {
+	Username string `json:"username"`
+	Password string `json:"password"`
 }
 
 type MySQLConfig struct {
@@ -31,6 +37,10 @@ func DefaultConfig() *Config {
 	return &Config{
 		Server: ServerConfig{
 			Port: "18080",
+		},
+		Admin: AdminConfig{
+			Username: "admin",
+			Password: "admin123",
 		},
 		Database: DatabaseConfig{
 			Host:     "127.0.0.1",

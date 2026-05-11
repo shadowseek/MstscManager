@@ -1,15 +1,27 @@
-param(
+﻿param(
     [switch]$SkipServerBuild,
     [switch]$SkipClientBuild,
-    [string]$OutputName = "MstscManager",
+    [switch]$ClientOnly,
+    [switch]$ServerOnly,
+    [string]$OutputName = "远程连接管理",
     [string]$Format = "auto"   # auto, zip, rar
 )
+
+# ClientOnly / ServerOnly 自动跳过不需要的构建
+if ($ClientOnly) {
+    $SkipServerBuild = $true
+    if ($OutputName -eq "远程连接管理") { $OutputName = "远程连接管理_客户端" }
+}
+if ($ServerOnly) {
+    $SkipClientBuild = $true
+    if ($OutputName -eq "远程连接管理") { $OutputName = "远程连接管理_服务端" }
+}
 
 $RootDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $ServerDir = Join-Path $RootDir "Server"
 $ClientDir = Join-Path $RootDir "Client"
 $PublishDir = Join-Path $RootDir "_publish"
-$PackageName = "$OutputName-$(Get-Date -Format 'yyyyMMdd')"
+$PackageName = "${OutputName}_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
 $PackageDir = Join-Path $PublishDir $PackageName
 $timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 
@@ -26,12 +38,16 @@ Write-Host ""
 Write-Host "[1/5] Building Server..." -ForegroundColor Yellow
 
 if ($SkipServerBuild) {
+    if ($ClientOnly) {
+        Write-Host "  Skipped (client-only mode)" -ForegroundColor Green
+    } else {
     $serverExe = Join-Path $ServerDir "dist\mstsc-server.exe"
     if (Test-Path $serverExe) {
         Write-Host "  Skipped build, using existing: dist\mstsc-server.exe" -ForegroundColor Green
     } else {
         Write-Host "  ERROR: dist\mstsc-server.exe not found. Remove -SkipServerBuild to build." -ForegroundColor Red
         exit 1
+    }
     }
 } else {
     Write-Host "  Compiling Go server..." -ForegroundColor Gray
@@ -66,12 +82,16 @@ if ($SkipServerBuild) {
 Write-Host "[2/5] Building Client..." -ForegroundColor Yellow
 
 if ($SkipClientBuild) {
+    if ($ServerOnly) {
+        Write-Host "  Skipped (server-only mode)" -ForegroundColor Green
+    } else {
     $clientExe = Join-Path $ClientDir "dist\MstscManager.exe"
     if (Test-Path $clientExe) {
         Write-Host "  Skipped build, using existing: dist\MstscManager.exe" -ForegroundColor Green
     } else {
         Write-Host "  ERROR: dist\MstscManager.exe not found. Remove -SkipClientBuild to build." -ForegroundColor Red
         exit 1
+    }
     }
 } else {
     Write-Host "  Packaging Python client with PyInstaller..." -ForegroundColor Gray
@@ -109,6 +129,7 @@ if (Test-Path $PackageDir) { Remove-Item -Recurse -Force $PackageDir }
 New-Item -ItemType Directory -Path $PackageDir | Out-Null
 
 # --- Server folder ---
+if (-not $ClientOnly) {
 $pkgServer = Join-Path $PackageDir "Server"
 New-Item -ItemType Directory -Path $pkgServer | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $pkgServer "static") | Out-Null
@@ -150,12 +171,36 @@ Copy-Item (Join-Path $ServerDir "stop-server.bat") $pkgServer -Force
 Copy-Item (Join-Path $ServerDir "stop-all.bat") $pkgServer -Force
 Copy-Item (Join-Path $ServerDir "firewall.bat") $pkgServer -Force
 
+# Mysql 目录（SQL脚本 + 刷库工具）
+$pkgMysql = Join-Path $pkgServer "Mysql"
+New-Item -ItemType Directory -Path $pkgMysql | Out-Null
+Copy-Item (Join-Path $ServerDir "Mysql\schema.sql") $pkgMysql -Force
+Copy-Item (Join-Path $ServerDir "Mysql\run_schema.bat") $pkgMysql -Force
+Copy-Item (Join-Path $ServerDir "Mysql\run_schema.ps1") $pkgMysql -Force
+} # end if (-not $ClientOnly)
+
 # --- Client folder ---
-$pkgClient = Join-Path $PackageDir "Client"
-New-Item -ItemType Directory -Path $pkgClient | Out-Null
+if (-not $ServerOnly) {
+if ($ClientOnly) {
+    # ClientOnly 模式：文件直接放在打包根目录下，不建 Client 子目录
+    $pkgClient = $PackageDir
+} else {
+    $pkgClient = Join-Path $PackageDir "Client"
+    New-Item -ItemType Directory -Path $pkgClient | Out-Null
+}
 
 # Client EXE
 Copy-Item (Join-Path $ClientDir "dist\MstscManager.exe") $pkgClient -Force
+
+# Default client config (服务器地址需用户修改)
+$defaultClientConfig = @'
+{
+  "server_url": "",
+  "local_connections": []
+}
+'@
+[System.IO.File]::WriteAllText((Join-Path $pkgClient "client_config.json"), $defaultClientConfig, [System.Text.UTF8Encoding]::new($false))
+} # end if (-not $ServerOnly)
 
 # --- Quick start guide ---
 $readmeContent = @"
@@ -179,6 +224,10 @@ $readmeContent = @"
   │   ├── stop-server.bat        # 关闭服务器
   │   ├── stop-all.bat           # 一键关闭所有服务
   │   ├── firewall.bat           # 防火墙端口检查/放行（需管理员）
+  │   ├── Mysql/                 # 数据库脚本目录
+  │   │   ├── schema.sql         # 建表SQL（可独立修改）
+  │   │   ├── run_schema.bat     # 一键刷库脚本
+  │   │   └── run_schema.ps1     # 刷库逻辑（自动读取config.json）
   │   └── static/
   │       └── index.html         # Web 管理页面
   └── Client/
@@ -215,6 +264,12 @@ $readmeContent = @"
   双击 Server/mstsc-server.exe
 
   服务器默认启动在 http://localhost:18080
+
+  注意：首次启动服务器时会自动创建数据表。
+  如需独立刷库（不启动服务），可执行：
+    双击 Server/Mysql/run_schema.bat
+  或手动：
+    mysql -u root -p < Server/Mysql/schema.sql
   浏览器访问即可打开 Web 管理页面。
 
 ================================================================

@@ -65,10 +65,54 @@ func main() {
 	}
 
 	// 自动迁移（建表）
-	if err := db.AutoMigrate(&models.RemoteConnection{}); err != nil {
+	if err := db.AutoMigrate(&models.RemoteConnection{}, &models.User{}, &models.Group{}); err != nil {
 		fatalExit("数据库迁移失败: %v", err)
 	}
 	log.Println("数据库连接成功，表迁移完成")
+
+	// 数据迁移：将旧的 users.group_id 单组关联迁移到 user_groups 多对多表
+	var junctionCount int64
+	db.Table("user_groups").Count(&junctionCount)
+	if junctionCount == 0 {
+		type userGroupMigration struct {
+			ID      uint `gorm:"column:id"`
+			GroupID uint `gorm:"column:group_id"`
+		}
+		var usersWithGroups []userGroupMigration
+		db.Table("users").Where("group_id > 0 AND deleted_at IS NULL").Find(&usersWithGroups)
+		for _, ug := range usersWithGroups {
+			db.Exec("INSERT INTO user_groups (user_id, group_id) VALUES (?, ?)", ug.ID, ug.GroupID)
+		}
+		if len(usersWithGroups) > 0 {
+			log.Printf("已迁移 %d 个用户的组别关联到多对多表", len(usersWithGroups))
+		}
+	}
+
+	// 初始化超级管理员账号（从config.json读取）
+	var superadminCount int64
+	db.Model(&models.User{}).Where("role = ?", "superadmin").Count(&superadminCount)
+	if superadminCount == 0 {
+		// 超管用户名和密码从配置文件读取
+		adminUser := cfg.Admin.Username
+		adminPass := cfg.Admin.Password
+		if adminUser == "" {
+			adminUser = "admin"
+		}
+		if adminPass == "" {
+			adminPass = "admin123"
+		}
+		defaultAdmin := models.User{
+			Username: adminUser,
+			Password: handlers.HashPassword(adminPass),
+			Role:     "superadmin",
+		}
+		if err := db.Create(&defaultAdmin).Error; err != nil {
+			log.Printf("WARNING: 创建超级管理员失败: %v", err)
+		} else {
+			log.Printf("已创建超级管理员账号: %s / %s", adminUser, adminPass)
+			log.Println("⚠️  请尽快修改默认密码！可在 config.json 的 admin 节中配置")
+		}
+	}
 
 	// 初始化 Gin
 	gin.SetMode(gin.ReleaseMode)
@@ -114,13 +158,43 @@ func main() {
 
 	// API 路由
 	h := handlers.NewHandler(db)
-	api := r.Group("/api")
+
+	// 登录接口（无需认证）
+	r.POST("/api/login", h.Login)
+
+	// 需要认证的接口
+	authApi := r.Group("/api")
+	authApi.Use(h.AuthMiddleware())
 	{
-		api.GET("/connections", h.GetConnections)
-		api.GET("/connections/:id", h.GetConnection)
-		api.POST("/connections", h.CreateConnection)
-		api.PUT("/connections/:id", h.UpdateConnection)
-		api.DELETE("/connections/:id", h.DeleteConnection)
+		authApi.GET("/connections", h.GetConnections)
+		authApi.GET("/connections/:id", h.GetConnection)
+		authApi.POST("/connections", h.CreateConnection)
+		authApi.PUT("/connections/:id", h.UpdateConnection)
+		authApi.DELETE("/connections/:id", h.DeleteConnection)
+	}
+
+	// 需要管理员权限的接口（admin 和 superadmin 均可访问）
+	adminApi := r.Group("/api")
+	adminApi.Use(h.AuthMiddleware())
+	adminApi.Use(h.AdminMiddleware())
+	{
+		adminApi.GET("/users", h.GetUsers)
+		adminApi.POST("/users", h.CreateUser)
+		adminApi.PUT("/users/:id", h.UpdateUser)
+		adminApi.DELETE("/users/:id", h.DeleteUser)
+		adminApi.GET("/groups", h.GetGroups)
+	}
+
+	// 需要超级管理员权限的接口
+	superApi := r.Group("/api")
+	superApi.Use(h.AuthMiddleware())
+	superApi.Use(h.SuperadminMiddleware())
+	{
+		superApi.POST("/groups", h.CreateGroup)
+		superApi.PUT("/groups/:id", h.UpdateGroup)
+		superApi.DELETE("/groups/:id", h.DeleteGroup)
+		superApi.POST("/connections/batch-move", h.BatchMoveConnections)
+		superApi.POST("/connections/batch-copy", h.BatchCopyConnections)
 	}
 
 	addr := fmt.Sprintf(":%s", cfg.Server.Port)
